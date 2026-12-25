@@ -3,6 +3,7 @@ import AllAnswers from "@/app/components/shared/AllAnswers";
 import Metric from "@/app/components/shared/Metric";
 import ParseHTML from "@/app/components/shared/ParseHTML";
 import RenderTag from "@/app/components/shared/RenderTag";
+import Votes from "@/app/components/shared/Votes";
 import { getQuestionById } from "@/database/actions/question.actions";
 import { getUserByClerkId } from "@/database/actions/user.actions";
 import { getFormattedNumber, getTimeStamp } from "@/lib/utils";
@@ -44,10 +45,25 @@ const Page = async ({
                             alt="profile"
                         />
                         <p className="paragraph-semibold text-dark300_light700">
-                            {result.author.nam}
+                            {result.author.name}
                         </p>
                     </Link>
-                    <div className="flex justify-end">Voting Component</div>
+                    <div className="flex justify-end">
+                        <Votes
+                            type="question"
+                            itemId={JSON.stringify(result._id)}
+                            userId={JSON.stringify(mongodbUser?._id)}
+                            upvotes={result.upvotes.length}
+                            downvotes={result.downvotes.length}
+                            hasupVoted={result.upvotes.includes(
+                                mongodbUser?._id
+                            )}
+                            hasdownVoted={result.downvotes.includes(
+                                mongodbUser?._id
+                            )}
+                            hasSaved={mongodbUser?.saved.includes(result._id)}
+                        />
+                    </div>
                 </div>
                 <h2 className="h2-semibold text-dark200_light900 mt-3.5 w-full text-left">
                     {result.title}
